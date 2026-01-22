@@ -116,3 +116,17 @@ npm run dev
 2.  You should see the **Dashboard** with the Points Table and Win Distribution charts.
 3.  Go to **Teams**, click on a team (e.g., "Chennai Super Kings") to see their full player squad.
 4.  Go to **Matches** to see the list of match results.
+
+
+
+Screen Shots :
+
+<img width="1710" height="984" alt="Screenshot 2026-01-22 at 6 39 37 PM" src="https://github.com/user-attachments/assets/46492578-dc67-4c92-bf6d-39d7c4e946b4" />
+
+<img width="1710" height="984" alt="Screenshot 2026-01-22 at 6 43 47 PM" src="https://github.com/user-attachments/assets/e5355665-7657-494a-8e8b-c2d1b953c183" />
+
+<img width="1710" height="984" alt="Screenshot 2026-01-22 at 6 43 59 PM" src="https://github.com/user-attachments/assets/48fb0e19-2eb1-47a3-95d5-38820571daee" />
+
+<img width="1710" height="984" alt="Screenshot 2026-01-22 at 6 44 08 PM" src="https://github.com/user-attachments/assets/880eb226-753e-4296-b82f-108d0f84bf36" />
+
+
