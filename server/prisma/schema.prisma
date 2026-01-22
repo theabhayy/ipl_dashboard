@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Team {
+  id        Int      @id @default(autoincrement())
+  tid       Int      @unique
+  title     String
+  abbr      String
+  alt_name  String?
+  type      String?
+  thumb_url String?
+  logo_url  String?
+  country   String?
+  sex       String?
+  
+  homeMatches Match[] @relation("TeamA")
+  awayMatches Match[] @relation("TeamB")
+  standings   Standing[]
+  players     Player[]
+}
+
+model Player {
+  id            Int     @id @default(autoincrement())
+  pid           Int     @unique
+  name          String
+  role          String?
+  battingStyle  String?
+  bowlingStyle  String?
+  country       String?
+  image_url     String?
+  
+  // Stats
+  totalRuns     Int     @default(0)
+  totalWickets  Int     @default(0)
+  matchesPlayed Int     @default(0)
+
+  team_id       Int
+  team          Team    @relation(fields: [team_id], references: [tid])
+}
+
+model Match {
+  id              Int      @id @default(autoincrement())
+  match_id        Int      @unique
+  title           String
+  short_title     String?
+  subtitle        String?
+  match_number    String?
+  format          Int?
+  format_str      String?
+  status          Int?
+  status_str      String?
+  status_note     String?
+  verified        String?
+  pre_squad       String?
+  odds_available  String?
+  game_state      Int?
+  game_state_str  String?
+  date_start      DateTime
+  date_end        DateTime
+  timestamp_start BigInt?
+  timestamp_end   BigInt?
+  venue           String?
+  location        String?
+  country         String?
+  umpires         String?
+  referee         String?
+  result          String?
+  winning_team_id Int?
+  win_margin      String?
+
+  teamA_id        Int
+  teamA           Team @relation("TeamA", fields: [teamA_id], references: [tid])
+  teamB_id        Int
+  teamB           Team @relation("TeamB", fields: [teamB_id], references: [tid])
+  
+  scores_full_a   String?
+  scores_full_b   String?
+  scores_a        String?
+  scores_b        String?
+  overs_a         String?
+  overs_b         String?
+  
+  toss_text       String?
+  toss_winner_id  Int?
+  toss_decision   Int?
+}
+
+model Standing {
+  id            Int    @id @default(autoincrement())
+  team_id       Int    
+  team          Team   @relation(fields: [team_id], references: [tid])
+  played        Int
+  win           Int
+  loss          Int
+  draw          Int
+  nr            Int
+  points        Int
+  netrr         Float
+  overfor       Float?
+  runfor        Int?
+  overagainst   Float?
+  runagainst    Int?
+}
